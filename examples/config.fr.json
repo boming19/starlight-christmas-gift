@@ -1,0 +1,10 @@
+{
+  "to": "Camille",
+  "lang": "fr",
+  "toPrefix": "À ",
+  "message": "Joyeux Noël ! Que cette nouvelle année te comble de bonheur.",
+  "from": "Alex",
+  "theme": "rose",
+  "interactive": false,
+  "photos": []
+}

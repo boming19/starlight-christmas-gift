@@ -1,0 +1,27 @@
+{
+  "to": "小星",
+  "message": "圣诞快乐！愿新岁平安顺遂，万事胜意！",
+  "from": "圣诞老人",
+  "theme": "rose",
+  "interactive": true,
+  "lottery": {
+    "attempts": ["empty", "giftA", "giftB"],
+    "gifts": [
+      {
+        "kicker": "MYSTERY GIFT · 第一份",
+        "title": "神秘礼物",
+        "code": "XQ-2026-1225",
+        "codeNote": "凭取件码领取你的第一份礼物",
+        "tip": "猜猜是什么"
+      },
+      {
+        "kicker": "MYSTERY GIFT · 第二份",
+        "title": "神秘礼物",
+        "code": "",
+        "tip": "等见面那天，亲手补给你！",
+        "textBody": "礼物还在路上，不过比起快递，我更想当面交到你手里（可以先猜猜是什么哟）。"
+      }
+    ]
+  },
+  "photos": []
+}

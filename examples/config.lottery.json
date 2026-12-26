@@ -1,0 +1,28 @@
+{
+  "to": "Alex",
+  "message": "Happy Holidays！拆礼物时间到。",
+  "from": "Merry",
+  "theme": "rose",
+  "interactive": true,
+  "lottery": {
+    "attempts": ["empty", "giftB", "giftA"],
+    "storageKey": "my-custom-gift-lottery-v1",
+    "gifts": [
+      {
+        "kicker": "GRAND PRIZE · 终极大奖",
+        "title": "神秘大奖",
+        "code": "NO.1314-XMAS",
+        "codeNote": "截图保存这串兑换暗号",
+        "tip": "好运值拉满！"
+      },
+      {
+        "kicker": "SPECIAL GIFT · 暖心礼",
+        "title": "冬日特礼",
+        "code": "WARM-2026",
+        "codeNote": "",
+        "tip": "冬天快乐，不止圣诞"
+      }
+    ]
+  },
+  "photos": []
+}

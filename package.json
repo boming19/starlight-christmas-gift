@@ -1,0 +1,32 @@
+{
+  "name": "starlight-christmas-gift",
+  "version": "1.0.0",
+  "description": "配置驱动的 3D 星光圣诞树礼物生成器：开箱抽奖转盘、枝头长信小信封、中法双语、玫瑰粉/冰蓝白银双主题，一键生成单文件离线 HTML。",
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "christmas",
+    "christmas-tree",
+    "threejs",
+    "webgl",
+    "particles",
+    "gift",
+    "lottery-wheel",
+    "single-file-html",
+    "mediapipe"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/build.mjs --dev && node server.mjs",
+    "start": "node server.mjs",
+    "generate": "node scripts/generate.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "qrcode-generator": "^1.4.4",
+    "three": "^0.160.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}

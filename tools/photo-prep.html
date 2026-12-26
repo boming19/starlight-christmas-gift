@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>礼物照片压缩与配置生成小工具</title>
+<style>
+  body { margin: 0; padding: 32px 20px 60px; background: #170913; color: #fff1f6; font-family: "PingFang SC", "Microsoft YaHei", sans-serif; }
+  .box { max-width: 760px; margin: 0 auto; }
+  h1 { font-size: 24px; margin: 0 0 10px; color: #ffd3e6; }
+  p.tip { font-size: 13px; color: #d8b0c2; line-height: 1.8; }
+  .drop { margin: 20px 0; border: 2px dashed #e57ca8; border-radius: 16px; padding: 32px; text-align: center; cursor: pointer; background: rgba(255,140,190,.06); }
+  .drop:hover { background: rgba(255,140,190,.12); }
+  label { display: block; font-size: 13px; margin: 12px 0 6px; color: #f7c9dc; }
+  input[type=text], select, textarea { width: 100%; box-sizing: border-box; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,180,210,.3); background: rgba(0,0,0,.25); color: #fff; font-size: 14px; }
+  textarea { min-height: 90px; resize: vertical; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .thumbs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .thumb { width: 96px; text-align: center; }
+  .thumb img { width: 96px; height: 96px; object-fit: cover; border-radius: 10px; }
+  .thumb input { margin-top: 4px; padding: 4px 6px; font-size: 11px; }
+  button.btn { margin-top: 22px; width: 100%; padding: 14px; border: none; border-radius: 12px; background: linear-gradient(90deg, #ff6fa5, #ff9ec4); color: #2a0718; font-size: 16px; font-weight: 700; cursor: pointer; }
+  code { background: rgba(255,255,255,.1); padding: 2px 6px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>🎄 照片压缩与 gift.config.json 生成器</h1>
+  <p class="tip">全程在你本机浏览器内处理，照片不会上传到任何服务器。选择 4~8 张照片并填好称呼，工具会自动把照片压缩并写入配置文件。<br>下载后运行：<code>npm run generate -- gift.config.json my-gift.html</code> 即可得到成品单文件网页！</p>
+
+  <div class="drop" id="drop">点击这里选择照片（可多选），或把照片拖进来</div>
+  <input type="file" id="fileInput" accept="image/*" multiple style="display:none">
+  <div class="thumbs" id="thumbs"></div>
+
+  <div class="grid2">
+    <div><label>对方称呼（to）</label><input type="text" id="to" value="小星"></div>
+    <div><label>署名（from）</label><input type="text" id="from" value="你的朋友"></div>
+  </div>
+  <label>祝福语（message）</label>
+  <input type="text" id="message" value="圣诞快乐！愿新岁平安顺遂，万事胜意！">
+
+  <div class="grid2">
+    <div><label>主题配色（theme）</label>
+      <select id="theme">
+        <option value="rose">玫瑰粉（默认浪漫粉）</option>
+        <option value="iceblue">冰蓝白银（清爽蓝白）</option>
+        <option value="classic">经典翡绿黑金</option>
+        <option value="champagne">流光香槟</option>
+        <option value="aurora">极光冰雪</option>
+      </select>
+    </div>
+    <div><label>模式（interactive）</label>
+      <select id="interactive">
+        <option value="false">纯展示模式（推荐送礼浏览，礼盒不弹转盘）</option>
+        <option value="true">互动抽奖模式（树下礼盒可抽奖品）</option>
+      </select>
+    </div>
+  </div>
+
+  <label>可选：树上第二封长信（留空则不挂小信封）</label>
+  <textarea id="letter" placeholder="写一段想对 TA 说的话，会挂在树上小信封里，点开逐字显现……"></textarea>
+
+  <div id="lotBox" style="display:none">
+    <label>第一份礼物取件码（示例）</label>
+    <input type="text" id="code" value="XQ-2026-1225">
+  </div>
+
+  <button class="btn" id="downloadBtn">下载 gift.config.json</button>
+</div>
+
+<script>
+const items = [];
+const fileInput = document.getElementById('fileInput');
+const drop = document.getElementById('drop');
+const thumbs = document.getElementById('thumbs');
+drop.onclick = () => fileInput.click();
+drop.ondragover = (e) => { e.preventDefault(); };
+drop.ondrop = (e) => { e.preventDefault(); handleFiles(e.dataTransfer.files); };
+fileInput.onchange = () => handleFiles(fileInput.files);
+
+function handleFiles(fileList) {
+  for (const f of fileList) {
+    if (!f.type.startsWith('image/')) continue;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const maxSide = 1280;
+        let w = img.width, h = img.height;
+        const scale = Math.min(1, maxSide / Math.max(w, h));
+        w = Math.round(w * scale); h = Math.round(h * scale);
+        const c = document.createElement('canvas'); c.width = w; c.height = h;
+        c.getContext('2d').drawImage(img, 0, 0, w, h);
+        const item = { src: c.toDataURL('image/jpeg', 0.82), caption: '' };
+        items.push(item);
+        const div = document.createElement('div');
+        div.className = 'thumb';
+        div.innerHTML = `<img src="${item.src}">`;
+        const cap = document.createElement('input');
+        cap.placeholder = '注脚(可空)';
+        cap.oninput = () => { item.caption = cap.value; };
+        div.appendChild(cap);
+        thumbs.appendChild(div);
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(f);
+  }
+}
+
+document.getElementById('interactive').onchange = (e) => {
+  document.getElementById('lotBox').style.display = e.target.value === 'true' ? 'block' : 'none';
+};
+
+document.getElementById('downloadBtn').onclick = () => {
+  const cfg = {
+    to: document.getElementById('to').value.trim(),
+    message: document.getElementById('message').value.trim(),
+    from: document.getElementById('from').value.trim(),
+    theme: document.getElementById('theme').value,
+    interactive: document.getElementById('interactive').value === 'true',
+    photos: items,
+  };
+  if (!cfg.to || !cfg.message || !cfg.from) { alert('请填好称呼、祝福语和署名'); return; }
+  const letter = document.getElementById('letter').value.trim();
+  if (letter) cfg.letter = letter;
+  if (cfg.interactive) {
+    cfg.lottery = {
+      attempts: ['empty', 'giftA', 'giftB'],
+      gifts: [
+        { kicker: 'MYSTERY GIFT · 第一份', title: '神秘礼物', code: document.getElementById('code').value.trim(), tip: '猜猜是什么' },
+        { kicker: 'MYSTERY GIFT · 第二份', title: '神秘礼物', tip: '这份礼物见面时亲手给你！' }
+      ]
+    };
+  }
+  const blob = new Blob([JSON.stringify(cfg, null, 2)], { type: 'application/json;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'gift.config.json';
+  a.click();
+};
+</script>
+</body>
+</html>

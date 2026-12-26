@@ -1,0 +1,120 @@
+/* 冰蓝白银主题 UI 覆盖层：仅在 body.theme-iceblue 时生效，不影响默认粉色母版 */
+body.theme-iceblue {
+  --gold: #9ed8ff !important;
+  --gold-2: #d8f0ff !important;
+  --btn: #9ed8ff !important;
+  --line: rgba(120, 190, 255, .32) !important;
+}
+
+/* 预加载 */
+body.theme-iceblue #loader {
+  background: radial-gradient(circle at 50% 44%, rgba(90, 180, 255, .24) 0%, transparent 38%),
+              radial-gradient(circle at 80% 78%, rgba(140, 220, 255, .15) 0%, transparent 42%),
+              radial-gradient(circle at 50% 45%, #0c2344 0%, #051224 70%, #020a18 100%) !important;
+}
+body.theme-iceblue #loader .dot {
+  background: radial-gradient(circle at 40% 35%, #ffffff 0%, #cfeaff 45%, #62b8ff 100%) !important;
+  box-shadow: 0 0 18px 6px rgba(120, 200, 255, .65), 0 0 52px 20px rgba(80, 165, 255, .28) !important;
+}
+body.theme-iceblue #loader p { color: #d6eeff !important; text-shadow: 0 0 18px rgba(110, 195, 255, .6) !important; }
+
+/* 开场大信封：冰蓝夜空 + 冰白信笺 + 冰蓝火漆印 */
+body.theme-iceblue #envelope {
+  background: radial-gradient(circle at 50% 22%, rgba(80, 175, 255, .28) 0%, transparent 50%),
+              radial-gradient(circle at 80% 78%, rgba(130, 215, 255, .16) 0%, transparent 46%),
+              radial-gradient(circle at 50% 52%, #0d2548 0%, #051124 76%, #020917 100%) !important;
+}
+body.theme-iceblue .env-card {
+  background: linear-gradient(168deg, #fbfeff 0%, #eaf5ff 48%, #d2eaff 100%) !important;
+  border: 1px solid rgba(255, 255, 255, .95) !important;
+  box-shadow: 0 28px 90px rgba(18, 88, 180, .45), 0 0 80px rgba(110, 195, 255, .30), inset 0 1px 0 #fff !important;
+}
+body.theme-iceblue #envelope.opening .env-card { box-shadow: 0 32px 110px rgba(80, 175, 255, .5) !important; }
+body.theme-iceblue .env-card::before { border-color: rgba(80, 160, 230, .28) !important; }
+body.theme-iceblue .env-inner { background: rgba(255, 255, 255, .5) !important; border-color: rgba(90, 165, 230, .26) !important; }
+body.theme-iceblue .env-seal {
+  background: radial-gradient(circle at 36% 30%, #7cc8ff, #358ee0 58%, #1b5aa8 100%) !important;
+  box-shadow: inset 0 0 0 3px rgba(220, 242, 255, .4), inset 0 0 0 5px rgba(25, 92, 172, .28), inset 0 -3px 6px rgba(12, 58, 120, .45), inset 0 3px 6px rgba(255, 255, 255, .5), 0 7px 20px rgba(35, 115, 205, .5) !important;
+}
+body.theme-iceblue .env-seal span { color: #f0f9ff !important; text-shadow: 0 1px 3px rgba(15, 65, 130, .6) !important; }
+body.theme-iceblue .env-badge { color: #5c8ab5 !important; }
+body.theme-iceblue .env-to { color: #1a4e8e !important; text-shadow: none !important; }
+body.theme-iceblue .env-sub { color: #23476e !important; }
+body.theme-iceblue .env-from { color: #2c74ba !important; }
+body.theme-iceblue .env-orn i { background: linear-gradient(90deg, transparent, rgba(90, 165, 235, .65)) !important; }
+body.theme-iceblue .env-orn i:last-child { background: linear-gradient(90deg, rgba(90, 165, 235, .65), transparent) !important; }
+body.theme-iceblue .env-orn b { color: #6cb6f5 !important; }
+body.theme-iceblue .env-dot { color: #a8dcff !important; text-shadow: 0 0 12px rgba(120, 200, 255, .85) !important; }
+body.theme-iceblue .env-open {
+  background: linear-gradient(135deg, #6ec2ff, #2b7de0 50%, #6ec2ff) !important;
+  background-size: 220% 100% !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, .72) !important;
+  box-shadow: 0 10px 26px rgba(43, 125, 224, .44), inset 0 1px 0 rgba(255, 255, 255, .45) !important;
+}
+
+/* 顶部文案：冰白字 + 冰蓝光晕 + 冰蓝细线 */
+body.theme-iceblue .hero #heroEyebrow { color: #bfe3ff !important; text-shadow: 0 0 12px rgba(110, 195, 255, .45) !important; }
+body.theme-iceblue .hero #heroEyebrow::before,
+body.theme-iceblue .hero #heroEyebrow::after { background: linear-gradient(90deg, transparent, rgba(150, 215, 255, .85)) !important; }
+body.theme-iceblue .hero #to.to {
+  color: #f2faff !important;
+  text-shadow: 0 2px 18px rgba(90, 185, 255, .62), 0 1px 4px rgba(5, 20, 45, .85) !important;
+}
+body.theme-iceblue .hero #to.to::before { background: linear-gradient(90deg, transparent, #8fd4ff) !important; }
+body.theme-iceblue .hero #to.to::after { background: linear-gradient(90deg, #8fd4ff, transparent) !important; }
+body.theme-iceblue .hero #msg.msg {
+  color: #d8f0ff !important;
+  text-shadow: 0 2px 16px rgba(80, 175, 255, .52), 0 1px 4px rgba(5, 20, 45, .85) !important;
+}
+body.theme-iceblue .hero #msg.msg .from { color: #a8dcff !important; }
+
+/* 底部手写花体字与导航 */
+body.theme-iceblue footer.bottom > #bottomTrigger.en {
+  color: #e4f5ff !important;
+  -webkit-text-fill-color: #e4f5ff !important;
+  background: none !important;
+  text-shadow: 0 2px 14px rgba(90, 190, 255, .65), 0 1px 5px rgba(5, 20, 45, .85) !important;
+}
+body.theme-iceblue .bottom .zh { color: #cfeaff !important; }
+body.theme-iceblue .nav {
+  background: rgba(8, 25, 50, .78) !important;
+  border-color: rgba(110, 185, 255, .32) !important;
+  box-shadow: 0 10px 34px rgba(0, 8, 24, .55) !important;
+}
+body.theme-iceblue .nav button { color: #a9cdea !important; }
+body.theme-iceblue .nav button.active {
+  background: rgba(90, 175, 255, .20) !important;
+  color: #e3f5ff !important;
+}
+body.theme-iceblue .nav button:hover { color: #ffffff !important; }
+
+/* 左上角按钮组：冰白胶囊 + 冰蓝描边文字 */
+body.theme-iceblue .hero #btnFirework,
+body.theme-iceblue .music-dock .music,
+body.theme-iceblue .music-dock .song-btn,
+body.theme-iceblue .top-actions #btnGesture.chip,
+body.theme-iceblue .top-actions .chip {
+  background: rgba(240, 250, 255, .93) !important;
+  border: 1px solid rgba(120, 190, 245, .85) !important;
+  color: #1d5c9e !important;
+  box-shadow: 0 4px 14px rgba(50, 140, 230, .20) !important;
+}
+body.theme-iceblue .top-actions #btnGesture.chip.on { color: #0d7a6c !important; border-color: rgba(90, 210, 195, .85) !important; }
+
+/* 弹窗、提示气泡与相册细节 */
+body.theme-iceblue #toast {
+  background: rgba(10, 30, 58, .94) !important;
+  border-color: rgba(120, 195, 255, .45) !important;
+  color: #d8f0ff !important;
+}
+body.theme-iceblue .modal .card { border-color: rgba(110, 185, 255, .3) !important; }
+body.theme-iceblue .btn.gold { background: linear-gradient(135deg, #b8e2ff, #6cb8f5) !important; color: #0d2d52 !important; }
+
+/* 补全关键帧动画与伪元素中的粉色残留 */
+body.theme-iceblue #loader .dot::after { border-color: rgba(140, 210, 255, .38) !important; }
+@keyframes sealPulseIce {
+  0%, 100% { box-shadow: inset 0 0 0 3px rgba(220, 242, 255, .38), inset 0 0 0 5px rgba(25, 92, 172, .28), inset 0 -3px 6px rgba(12, 58, 120, .45), inset 0 3px 6px rgba(255, 255, 255, .5), 0 7px 20px rgba(35, 115, 205, .45); }
+  50% { box-shadow: inset 0 0 0 3px rgba(235, 248, 255, .5), inset 0 0 0 5px rgba(25, 92, 172, .22), inset 0 -3px 6px rgba(12, 58, 120, .4), inset 0 3px 6px rgba(255, 255, 255, .55), 0 8px 30px rgba(90, 185, 255, .68); }
+}
+body.theme-iceblue .env-seal { border-color: rgba(40, 120, 200, .5) !important; animation: sealPulseIce 3.2s ease-in-out infinite !important; }
