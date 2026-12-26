@@ -28,5 +28,6 @@
   },
   "devDependencies": {
     "esbuild": "^0.25.0"
-  }
+  },
+  "homepage": "https://boming19.github.io/starlight-christmas-gift/"
 }

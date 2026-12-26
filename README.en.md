@@ -1,5 +1,7 @@
 # 🎄 Starlight Christmas Gift
 
+> 🎄 **Live Demo (no install needed)**: **https://boming19.github.io/starlight-christmas-gift/**
+
 > A **config-driven 3D interactive Christmas gift engine**: gift-box lottery with a pink aurora spinning wheel, two envelopes (wax-seal intro + rotating tree-branch secret letter), French & Chinese UI, Rose / Ice-Blue themes — all compiled into a **single offline HTML file** you can send directly via WeChat or deploy anywhere.
 
 [中文 README（完整文档）](./README.md)

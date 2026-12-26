@@ -1,5 +1,7 @@
 # 🎄 Starlight Christmas Gift · 星光圣诞树礼物生成器
 
+> 🎄 **在线试玩（无需下载，点开即玩）**：**https://boming19.github.io/starlight-christmas-gift/**
+
 > **不是一个只能看看的圣诞网页，而是一套「能拆礼物、会中奖、能藏信、一条命令换人复用」的 3D 互动送礼引擎。**
 >
 > 改几行 JSON，放入照片，一条命令生成一个 **双击即开、可直接发微信的单文件离线 HTML**。
