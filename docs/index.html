@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>星光圣诞树礼物生成器 · 在线演示</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { min-height: 100vh; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; background: radial-gradient(ellipse at 50% 0%, #3b1526 0%, #140b14 60%, #0b0810 100%); color: #fff; display: flex; align-items: center; justify-content: center; padding: 32px 18px; }
+  .wrap { max-width: 920px; width: 100%; }
+  .tag { display: inline-block; font-size: 12px; letter-spacing: 3px; color: #f6c76b; border: 1px solid rgba(246,199,107,.4); padding: 5px 14px; border-radius: 999px; margin-bottom: 16px; }
+  h1 { font-size: clamp(26px, 5vw, 42px); font-weight: 700; margin-bottom: 12px; }
+  p.sub { color: rgba(255,255,255,.72); line-height: 1.7; margin-bottom: 28px; font-size: 15px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+  a.card { display: block; text-decoration: none; color: inherit; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); border-radius: 18px; overflow: hidden; transition: transform .25s, border-color .25s; backdrop-filter: blur(8px); }
+  a.card:hover { transform: translateY(-4px); border-color: rgba(246,199,107,.55); }
+  a.card img { width: 100%; height: 180px; object-fit: cover; object-position: center 35%; display: block; }
+  .body { padding: 16px 18px 20px; }
+  .body h3 { font-size: 18px; margin-bottom: 8px; }
+  .body p { font-size: 13px; color: rgba(255,255,255,.68); line-height: 1.6; margin: 0; }
+  .links { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-block; padding: 11px 22px; border-radius: 999px; background: linear-gradient(135deg, #e84855, #b31834); color: #fff; text-decoration: none; font-weight: 600; font-size: 14px; }
+  .btn.ghost { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.2); }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="tag">OPEN SOURCE · LIVE DEMO</span>
+    <h1>🎄 星光圣诞树 · 专属礼物生成器</h1>
+    <p class="sub">改几行 JSON，一键生成带「火漆印信封 + 3D 粒子树 + 礼盒抽奖转盘 / 枝头长信小信封」的单文件离线网页。下面四套演示均可在手机或电脑浏览器直接体验（开箱后点击下方小礼盒即可抽转盘）。</p>
+    <div class="grid">
+      <a class="card" href="./demos/starlight-gift-demo.html">
+        <img src="./screenshots/03-lottery-wheel.jpg" alt="抽奖转盘版" onerror="this.style.display='none'">
+        <div class="body"><h3>🎁 招牌礼盒抽奖版（玫瑰粉）</h3><p>开箱后点礼盒 → 转盘三次抽奖（第 1 次空奖吊胃口、第 2/3 次必中），支持取件码与「再玩一次」重置。</p></div>
+      </a>
+      <a class="card" href="./demos/demo-pure-letter.html">
+        <img src="./screenshots/04-letter-modal.jpg" alt="长信版" onerror="this.style.display='none'">
+        <div class="body"><h3>💌 枝头长信 · 纯展示版</h3><p>无转盘纯观赏模式。点击提示气泡或树上挂的小信封，展开打字机逐字显示的长信。</p></div>
+      </a>
+      <a class="card" href="./demos/demo-iceblue.html">
+        <img src="./screenshots/05-iceblue.jpg" alt="冰蓝版" onerror="this.style.display='none'">
+        <div class="body"><h3>❄️ 冰蓝白银主题</h3><p>一键切换冰蓝白银粒子树、雪花与全套蓝白 UI 皮肤，清爽冬日感。</p></div>
+      </a>
+      <a class="card" href="./demos/demo-fr.html">
+        <img src="./screenshots/01-envelope.jpg" alt="法语版" onerror="this.style.display='none'">
+        <div class="body"><h3>🇫🇷 法语全界面版（Joyeux Noël）</h3><p><code>lang: "fr"</code> 一键切换法文眉题、落款、信封与底部场景导航。</p></div>
+      </a>
+    </div>
+    <div class="links">
+      <a class="btn" href="https://github.com/boming19/starlight-christmas-gift" target="_blank">⭐ 前往 GitHub 仓库获取源码</a>
+      <a class="btn ghost" href="https://github.com/boming19/starlight-christmas-gift/archive/refs/heads/main.zip">⬇ 一键下载 ZIP</a>
+    </div>
+  </div>
+</body>
+</html>
